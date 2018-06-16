@@ -16,7 +16,10 @@
 # Schematic
 Rev1.1:
 * The “flatsat” version that we manufactured and tested.
-[[images/Schematic rev1.1 (page 1).PNG]]
+  *[[images/Schematic rev1.1 (page 1).PNG]]
+  *[[images/Schematic rev1.1 (page 2).PNG]]
+  *[[images/Schematic rev1.1 (page 3).PNG]]
+
 
 # Board Layout
 # Board Stuffing SoP
