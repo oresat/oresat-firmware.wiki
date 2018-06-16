@@ -27,6 +27,8 @@ Rev3:
 * Rev3 was manufactured and tested.
 [[images/Schematic rev3 (page 1).PNG]]
 **Note:** R206 must be changed from 100kΩ to 150kΩ.
+[[images/Schematic rev3 (page 2).PNG]]
+[[images/Schematic rev3 (page 3).PNG]]
 
 # Board Layout
 # Board Stuffing SoP
