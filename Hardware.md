@@ -1,4 +1,4 @@
-# Overview
+# **Overview**
 # Block Diagram
 [[images/ACS level 2 block diagram 3.2.png]]
 
@@ -12,9 +12,6 @@
 | CAN Transceiver | TCAN330 <br/>We were told to use this component because of oresat design heritage. The rest of oresat is using this CAN transceiver. |
 | Brushed DC Motor Driver | STSPIN250 <br/> We chose this component for a number of reasons. Namely: <br/> - Satisfy thermal and voltage constraints <br/> - Small package size <br/> - Full H-Bridge control <br/> - Basic Magnitude and Phase control <br/> - Minimal External Components | 
 | Magnetorquer | Still to be determined. <br/> The magnetorquer will essentially be an inductor most likely in a flat spiral orientation to save volume inside oresat. |
-
-
-
 
 # Schematic
 # Board Layout
