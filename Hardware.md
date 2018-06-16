@@ -1,4 +1,4 @@
-# **Overview**
+# Overview
 # Block Diagram
 [[images/ACS level 2 block diagram 3.2.png]]
 
@@ -14,5 +14,9 @@
 | Magnetorquer | Still to be determined. <br/> The magnetorquer will essentially be an inductor most likely in a flat spiral orientation to save volume inside oresat. |
 
 # Schematic
+Rev1.1:
+* The “flatsat” version that we manufactured and tested.
+[[images/Schematic rev1.1 (page 1)]]
+
 # Board Layout
 # Board Stuffing SoP
