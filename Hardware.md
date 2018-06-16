@@ -58,5 +58,18 @@ _Rev2: Bottom_
 
 **Rev3:** <br/>We received input from the structural team which informed us that we need to redesign the shape of the board and change the locations where thermal contacts occurs. The total area of REV3 came out to be a very small 38x35mm. 
 
+[[images/controller_rev3 (top).png]]
+_Rev3: Top_
+[[images/controller_rev3 (bottom).png]]
+_Rev3: Bottom_ 
+
+CAD photos for satellite mounting: 
+[[images/CAD model of mounting in frame (3).png]]
+[[images/CAD model of mounting in frame (4).png]]
+[[images/CAD model of mounting in frame (2).png]]
+[[images/CAD model of mounting in frame (8).png]]
+[[images/CAD model of mounting in frame (9).png]]
 
 # Board Stuffing SoP
+
+Both Rev1.1 and Rev3 can have the top side fully stuffed and baked in the reflow oven.
