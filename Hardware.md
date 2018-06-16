@@ -38,14 +38,22 @@ Rev3:
 **REV1:** <br/>The goal of REV1 was to make a very compact board as a prototype so that we could get a good idea of how much area our board will take up. REV1 ended up with an area of 42x43mm. We passed this information onto the structure team so they could start prototyping how to fit everything into the cubesat frame.
 
 [[images/controller (rev1) (top).png]]
-_Rev1 Top_
+_Rev1: Top_
 [[images/controller (rev1) (bottom).png]]
-_Rev1 Bottom_
+_Rev1: Bottom_
 
 **Rev1.1:** <br/>The goal of REV1.1 was to test all the hardware components and prove that they would work when all integrated together. REV1 was manufactured and assembled. All the hardware worked as expected with only minor design errors discovered.
 
 [[images/controller_rev1.1(flat) (top).png]]
-_Rev1.1 Top_
+_Rev1.1: Top_
 [[images/controller_rev1.1(flat) (bottom).png]]
+_Rev1.1: Bottom_
+
+**Rev2:** <br/>The goal of REV2 was to fit the size and shape into the space constraints we received from the structure team. However, REV2 was never manufactured. It was abandoned because the design did not achieve ideal thermal contact with the frame of the cubesat. We decided to redesign the shape to have better thermal contact.
+
+[[images/controller_rev2 (top).png]]
+_Rev2: Top_
+[[images/controller_rev2 (bottom).png]]
+_Rev2: Bottom_
 
 # Board Stuffing SoP
