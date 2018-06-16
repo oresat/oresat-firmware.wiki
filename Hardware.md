@@ -56,4 +56,7 @@ _Rev2: Top_
 [[images/controller_rev2 (bottom).png]]
 _Rev2: Bottom_
 
+**Rev3:** <br/>We received input from the structural team which informed us that we need to redesign the shape of the board and change the locations where thermal contacts occurs. The total area of REV3 came out to be a very small 38x35mm. 
+
+
 # Board Stuffing SoP
