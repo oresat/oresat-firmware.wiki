@@ -65,9 +65,13 @@ _Rev3: Bottom_
 
 CAD photos for satellite mounting: 
 [[images/CAD model of mounting in frame (3).png]]
+
 [[images/CAD model of mounting in frame (4).png]]
+
 [[images/CAD model of mounting in frame (2).png]]
+
 [[images/CAD model of mounting in frame (8).png]]
+
 [[images/CAD model of mounting in frame (9).png]]
 
 # Board Stuffing SoP
