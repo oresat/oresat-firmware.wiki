@@ -44,6 +44,8 @@ _Rev1 Bottom_
 
 **Rev1.1:** <br/>The goal of REV1.1 was to test all the hardware components and prove that they would work when all integrated together. REV1 was manufactured and assembled. All the hardware worked as expected with only minor design errors discovered.
 
-
+[[images/controller_rev1.1(flat) (top).png]]
+_Rev1.1 Top_
+[[images/controller_rev1.1(flat) (bottom).png]]
 
 # Board Stuffing SoP
