@@ -20,6 +20,13 @@ Rev1.1:
 [[images/Schematic rev1.1 (page 2).PNG]]
 [[images/Schematic rev1.1 (page 3).PNG]]
 
+Rev2:
+* Minor changes. Rev2 was never manufactured. Skip and go reference Rev3.
+ 
+Rev3:
+* Rev3 was manufactured and tested.
+[[images/Schematic rev3 (page 1).PNG]]
+**Note:** R206 must be changed from 100kΩ to 150kΩ.
 
 # Board Layout
 # Board Stuffing SoP
