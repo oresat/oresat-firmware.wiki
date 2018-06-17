@@ -1,11 +1,11 @@
-#Current Feedback
+# Current Feedback
 
-#Speed Control
+# Speed Control
 
-#CAN Control and Data Flow
+# CAN Control and Data Flow
 
-#Error Detection and Correction
-##Invalid CAN Commands
-##SPI Transactions
+# Error Detection and Correction
+## Invalid CAN Commands
+## SPI Transactions
 
-#Timer Controlled ADC Reading and Speed Calculation
+# Timer Controlled ADC Reading and Speed Calculation
