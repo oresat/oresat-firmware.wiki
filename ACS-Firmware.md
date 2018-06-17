@@ -6,8 +6,8 @@ The Attitude Control System firmware is a state machine based on the ChibiOS pla
 TODO Chad help
 A state machine was chosen for the ACS system to facilitate a natural and built in form of safety and error checking. When in a given state, only the proper commands will actually be registered. For instance, if we are currently in the Reaction Wheel state, and we receive a command of of CAN that is designated as a Magnetorquer command, it will not adversely effect anything. 
 ## State Machine Diagram
-Current version here, will be moved in when deemed complete and accurate by Chad.
-https://drive.google.com/drive/u/1/folders/0By5gRimJqF9NN2ZTVW1VR3Jycjg
+[[image/ACS Firmware State Machine.PNG]]
+
 ## State Table
 
 
