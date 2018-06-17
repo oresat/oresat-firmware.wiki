@@ -58,7 +58,7 @@ CAN is the Controller Area Network, a communication bus designed originally for 
 #### Overview 
 Can-utils is an application providing userspace functionality for the CAN linux subsystem. The functionalities utilized is displaying live CAN messages from and sending messages to a node.
 #### Operation
-1. First step is to install the application. The installation can be process via the link:
+1. First step is to install the application. The installation process is shown in the link below:
    * https://elinux.org/Can-utils
 2. Power and connect a CANable to a computer via USB.
 3. To ensure no current CAN processes are executing, enter: sudo killall slcand.
