@@ -59,7 +59,7 @@ CAN is the Controller Area Network, a communication bus designed originally for 
 ## Operating Through CAN
 
 
-# Current Motor Control
+# Motor Control
 Motor control is currently achieved through changing three discrete parameters. The main limitations we faced on the F0 were a lack of memory, low processing power, and a lack of a floating point unit. Because of this, we cannot calculate our own values to construct the sin wave outputs using the PWM sub system, and instead have to rely on a LUT containing the values to feed the PWM sub system.
 
 
