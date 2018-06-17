@@ -1,6 +1,13 @@
 # Overview
 The Attitude Control System firmware is a state machine based on the ChibiOS platform. The ACS system receives commands from the CAN bus, which can cause a state change, or change the behavior and parameters depending on the current state. The state machine controls which ACS system is being actuated, to make sure they are mutually exclusive between the Reaction Wheel and Magnetorquer. Once a reaction has begun to spin, based off of the CAN messages received to get it into the proper state, an encoder provides us position feedback via SPI, that allows us to navigate through the LUT containing PWM duty cycle values that describe one period of the sin signals used to control the BLDC motors.
 
+# State Machine
+A state machine was chosen for the ACS system to facilitate a natural and built in form of safety and error checking. When in a given state, only the proper commands will actually be registered. For instance, if we are currently in the Reaction Wheel state, and we receive a command of of CAN that is designated as a Magnetorquer command, it will not adversely effect anything. 
+## State Machine Diagram
+Current version here, will be moved in when deemed complete and accurate by Chad.
+https://drive.google.com/drive/u/1/folders/0By5gRimJqF9NN2ZTVW1VR3Jycjg
+## State Table
+
 # ChibiOS
 ChibiOS is a lightweight embedded real time operating system. It was chosen for it’s compatibility with the STM32 platform as well as OreSat design heritage and experience. Additionally, ChibiOS has included drivers for each relevant subsystem we are using, such as SPI, ADC, PWM. Due to the open nature of ChibiOS, these drivers have the potential to be modified for our purposes if needed.
 
@@ -32,10 +39,10 @@ The configuration structure PWMConfig must be populated before activating the dr
 
 ## CAN
 ### Overview
+CAN is the Controller Area Network, a communication bus designed originally for use in vehicles. It allows many separate devices to talk on the same bus, and has high reliability, useful for a critical system like a vehicle or satellite where a failed transmission could result in serious issues. The satellite as a whole will use the CAN bus to communicate between different systems.
 ### Operation and Configuration
-# State Machine
-## State Machine Diagram
-## State Table
+
+
 # Board Operating Procedure
 ## Build Environment
 ## Programming a Board
