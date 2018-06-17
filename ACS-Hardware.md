@@ -28,7 +28,7 @@ Rev3:
 [[images/Schematic rev3 (page 1).PNG]]
 **Note:** R206 must be changed from 100kΩ to 150kΩ.
 [[images/Schematic rev3 (page 2).PNG]]
-[[images/Schematic rev3 (page 3).jpg]]
+[[images/Schematic rev3 (page 3).PNG]]
 
 # Board Layout
 * The design of the board layout was a significant hardware challenge due to the physical space constraints in the cubesat. Our entire system needed to fit within a volume of 10x10x4 cm. Our system needs to drive four BLDC motors and three magnetorquers. Additionally, each motor needs an encoder positioned right next to it in line with the motor’s axle. 
