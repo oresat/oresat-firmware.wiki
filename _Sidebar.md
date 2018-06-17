@@ -1,4 +1,4 @@
-[**Home**](https://github.com/oresat/oresat-firmware/wiki)
+[**Home**:squirrel:](https://github.com/oresat/oresat-firmware/wiki)
 
 <details>
 <summary><a href="https://github.com/oresat/oresat-firmware/wiki/ACS-Firmware">ACS Firmware</a></summary><p>
@@ -31,3 +31,5 @@
    * [PWM Frequency](https://github.com/oresat/oresat-firmware/wiki/ACS-Firmware#pwm-frequency)<br/>
 
 </p></details>
+
+
