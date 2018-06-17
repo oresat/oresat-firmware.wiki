@@ -1,5 +1,5 @@
 # Overview
-The Attitude Control System firmware is a state machine based on the ChibiOS platform. The ACS system receives commands from the CAN bus, which can cause a state change, or change the behavior and parameters depending on the current state. The state machine controls which ACS system is being actuated, to make sure they are mutually exclusive between the Reaction Wheel and Magnetorquer. 
+The Attitude Control System firmware is a state machine based on the ChibiOS platform. The ACS system receives commands from the CAN bus, which can cause a state change, or change the behavior and parameters depending on the current state. The state machine controls which ACS system is being actuated, to make sure they are mutually exclusive between the Reaction Wheel and Magnetorquer. Once a reaction has begun to spin, based off of the CAN messages received to get it into the proper state, an encoder provides us position feedback via SPI, that allows us to navigate through the LUT containing PWM duty cycle values that describe one period of the sin signals used to control the BLDC motors.
 
 # ChibiOS
 ChibiOS is a lightweight embedded real time operating system. It was chosen for it’s compatibility with the STM32 platform as well as OreSat design heritage and experience. Additionally, ChibiOS has included drivers for each relevant subsystem we are using, such as SPI, ADC, PWM. Due to the open nature of ChibiOS, these drivers have the potential to be modified for our purposes if needed.
@@ -21,6 +21,7 @@ To use the SPI driver, valid parameters must be given to a structure of SPIConfi
 ## PWM
 ### Overview
 The Pulse Width Modulation subsystem provides digital input to the BLDC and magnetorquer motor drivers and is critical for motor control. The PWM driver of ChibiOS allows the ability to adjust PWM frequency, period, and duty cycle. 
+The PWM driver is used to create the sin signals used to drive the BLDC motors. This is done by giving the driver a duty cycle percentage from 0% to 100% in a pattern that follows a sin function. Due to processing limitations, this is done by advancing through a LUT containing these values.
 
 ### Operation and Configuration
 The configuration structure PWMConfig must be populated before activating the driver.  Each PWM configuration assigns a frequency, period, and period callback function. The configuration also provides means to produce PWM output signals via 4 channels; each capable of producing a complementary output. Configurations needed to drive the STSPIN230 and STSPIN250 differ because of the methods used to drive the actuators.
@@ -35,3 +36,13 @@ The configuration structure PWMConfig must be populated before activating the dr
 ## Build Environment
 ## Programming a Board
 ## Operating Through CAN
+# Current Motor Control
+Motor control is currently achieved through changing three discrete parameters. The main limitations we faced on the F0 were a lack of memory, low processing power, and a lack of a floating point unit. Because of this, we cannot calculate our own values to construct the sin wave outputs using the PWM sub system, and instead have to rely on a LUT containing the values to feed the PWM sub system.
+## Stretch
+The LUT has 360 values in it, representing a full PWM period. The values in the LUT range from 0-10000, representing 0%-100% for PWM duty cycle. Due to this, LUT step 200 may have a value of 3300 representing 33%, but step 201 may have a value of 3400, representing 34%. This does not give us fine enough control for slower speeds, and the only way to achieve slow and smooth motion is to vertically stretch out the sin wave. This is the concept of stretching that was developed to achieve better control of the motor than with the repeat parameter. 
+    
+The current step in the LUT is calculated from the encoder feedback, and the PWM duty cycle value for it and the next step are gotten from the LUT. The actual difference in these values (usually a value of between 0-100 for 0% to 1% difference from value to value) is calculated, and divided by the desired stretch amount. Instead of immediately going to the next LUT step once the period is over, the full range in between the two current steps are given period by period until the stretch amount has been achieved.
+## Repeat
+Repeat is the simple act of repeating a specific step in the LUT for a certain amount of periods. This will slow the motor down, however, it can produce choppy movement and ideally should not be used. This was the first developed method to slow down the motor, but is not an option that yields good enough results to make it worth continued refinement.
+## PWM Frequency
+
