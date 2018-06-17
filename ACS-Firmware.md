@@ -54,7 +54,18 @@ TODO Chad help
 ### Overview
 CAN is the Controller Area Network, a communication bus designed originally for use in vehicles. It allows many separate devices to talk on the same bus, and has high reliability, useful for a critical system like a vehicle or satellite where a failed transmission could result in serious issues. The satellite as a whole will use the CAN bus to communicate between different systems.
 ### Operation and Configuration
-
+#### can-utils
+#### Overview 
+Can-utils is an application providing userspace functionality for the CAN linux subsystem. The functionalities utilized is displaying live CAN messages from and sending messages to a node.
+#### Operation
+1. First step is to install the application by entering: “”””
+2. Power and connect a CANable to a computer via USB.
+3. To ensure no current CAN processes are executing, enter: sudo killall slcand.
+4. Next, run the executable caniface.sh. Enter: ./caniface.sh
+* This executable will setup the SLCAN interface using the appropriate CAN device. (note, sudo may be needed)
+5. To read CAN messages, enter: candmp slcan0
+6. Upon entering the command, CAN messages should be populating the terminal in their respective format.
+7. Messages can now be sent to the device using the cansend function. 
 
 # Board Operating Procedure
 ## Build Environment
