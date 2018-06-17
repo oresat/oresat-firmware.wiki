@@ -6,10 +6,18 @@ The Attitude Control System firmware is a state machine based on the ChibiOS pla
 TODO Chad help
 A state machine was chosen for the ACS system to facilitate a natural and built in form of safety and error checking. When in a given state, only the proper commands will actually be registered. For instance, if we are currently in the Reaction Wheel state, and we receive a command of of CAN that is designated as a Magnetorquer command, it will not adversely effect anything. 
 ## State Machine Diagram
-[[images/ACS Firmware State Machine.png]]
+[[images/ACS Firmware State Machine.PNG]]
 
 ## State Table
-
+|State|Valid Next State|Function Called|
+|:-----:|:--------------:|:---------------:|
+|INIT   |RDY             |state_rdy        |
+|INIT   |OFF             |state_off        |
+|RDY    |RW              |state_rw         |
+|RDY    |MTQR            |state_mtqr       |
+|RDY    |OFF             |state_off        |
+|RW     |RDY             |state_rdy        |
+|MTQR   |RDY             |state_rdy        |
 
 # ChibiOS
 ChibiOS is a lightweight embedded real time operating system. It was chosen for it’s compatibility with the STM32 platform as well as OreSat design heritage and experience. Additionally, ChibiOS has included drivers for each relevant subsystem we are using, such as SPI, ADC, PWM. Due to the open nature of ChibiOS, these drivers have the potential to be modified for our purposes if needed.
