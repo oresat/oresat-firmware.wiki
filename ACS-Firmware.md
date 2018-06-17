@@ -62,7 +62,7 @@ TODO add Make info, especially how to switch out the board file
 ## Programming a Board
 1. On Rev 3, you will need a DC power supply, or a LiPo battery. If it is a power supply, supply it with 4.2V and current limit it at around 1A. Provide power to the VCC and ground to the GND pins. 
 
-2. You will then need to connect a ST-Link programmer with the modified mini (TODO? and pictures) JTAG connector to the JTAG port on the board. 
+2. You will then need to connect a ST-Link programmer with the modified mini (TODO? and pictures) JTAG connector to the JTAG port on the board. <br/>
 [[images/st-link-debugger.PNG]]
 The other side of this plugs into a USB port on your computer. 
 
