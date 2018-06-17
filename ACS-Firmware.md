@@ -1,5 +1,5 @@
 # Overview
-The firmware of the ACS system is a state machine built upon the ChibiOS platform. The state machine is implemented to properly separate and control the reaction wheel sub systems and the magnetorquer sub systems. This allows us to give proper commands and avoid accidental commands or errors from being present, as a state will only accept the commands it is expecting (TODO, maybe move some of this to the ChibiOS section). The general firmware design started from the ground up on the F0 STM32 platform, with ChibiOS as the bedrock (TODO better word). ChibiOS was chosen due to OreSat design heritage, and the F0 platform was chosen due to OreSat design heritage and project requirements (TODO suggestions?) for the Capstone.
+The Attitude Control System firmware is a state machine based on the ChibiOS platform. The ACS system receives commands from the CAN bus, which can cause a state change, or change the behavior and parameters depending on the current state. The state machine controls which ACS system is being actuated, to make sure they are mutually exclusive between the Reaction Wheel and Magnetorquer. 
 
 # ChibiOS
 ChibiOS is a lightweight embedded real time operating system. It was chosen for it’s compatibility with the STM32 platform as well as OreSat design heritage and experience. Additionally, ChibiOS has included drivers for each relevant subsystem we are using, such as SPI, ADC, PWM. Due to the open nature of ChibiOS, these drivers have the potential to be modified for our purposes if needed.
@@ -29,4 +29,9 @@ The configuration structure PWMConfig must be populated before activating the dr
 ### Overview
 ### Operation and Configuration
 # State Machine
+## State Machine Diagram
+## State Table
 # Board Operating Procedure
+## Build Environment
+## Programming a Board
+## Operating Through CAN
