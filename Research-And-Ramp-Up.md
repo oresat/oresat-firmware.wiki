@@ -9,3 +9,5 @@ Different ways to control a BLDC, how we chose to do it.
 ### ACS Orbital Mechanics Basics
 How our reaction wheels will actually effect the satellite, and why.
 ## Magnetorquers
+
+# Some Helpful links
