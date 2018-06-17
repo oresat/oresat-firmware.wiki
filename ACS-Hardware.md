@@ -49,7 +49,7 @@ _Rev1.1: Top_
 [[images/controller_rev1.1(flat) (bottom).png]]
 _Rev1.1: Bottom_
 
-**Rev2:** <br/>The goal of REV2 was to fit the size and shape into the space constraints we received from the structure team. However, REV2 was never manufactured. It was abandoned because the design did not achieve ideal thermal contact with the frame of the cubesat. We decided to redesign the shape to have better thermal contact.
+**Rev2:** <br/>The goal of REV2 was to get a head start on developing better packing geometries that utilized both top and bottom layers for component placement. Upon reviewing the design for developing a mechanical mount, it was determined that with how effectivly the space was used, size should be deprioritized in favor of how it was to be mounted. This layout was then abandoned due to the amount of modification necisary for the mounting system that was developed shortly after.
 
 [[images/controller_rev2 (top).png]]
 _Rev2: Top_
