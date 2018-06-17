@@ -3,6 +3,7 @@ The Attitude Control System firmware is a state machine based on the ChibiOS pla
 
 
 # State Machine
+TODO Chad help
 A state machine was chosen for the ACS system to facilitate a natural and built in form of safety and error checking. When in a given state, only the proper commands will actually be registered. For instance, if we are currently in the Reaction Wheel state, and we receive a command of of CAN that is designated as a Magnetorquer command, it will not adversely effect anything. 
 ## State Machine Diagram
 Current version here, will be moved in when deemed complete and accurate by Chad.
@@ -49,6 +50,7 @@ The configuration structure PWMConfig must be populated before activating the dr
 
 
 ## CAN
+TODO Chad help
 ### Overview
 CAN is the Controller Area Network, a communication bus designed originally for use in vehicles. It allows many separate devices to talk on the same bus, and has high reliability, useful for a critical system like a vehicle or satellite where a failed transmission could result in serious issues. The satellite as a whole will use the CAN bus to communicate between different systems.
 ### Operation and Configuration
@@ -56,6 +58,7 @@ CAN is the Controller Area Network, a communication bus designed originally for 
 
 # Board Operating Procedure
 ## Build Environment
+TODO add Make info, especially how to switch out the board file
 ## Programming a Board
 TODO, convert these to steps
 On Rev 3, you will need a DC power supply, or a LiPo battery. If it is a power supply, supply it with 4.2V and current limit it at around 1A. Provide power to the VCC and ground to the GND pins. You will then need to connect a ST-Link programmer with the modified mini (TODO? and pictures) JTAG connector to the JTAG port on the board. The other side of this plugs into a USB port on your computer. 
@@ -65,6 +68,7 @@ Once these are all hooked up, you will need to navigate to the directory that co
 
 Now, feel free to disconnect the JTAG connector from the board. Be careful not to disconnect the power or jiggle it around too much.
 ## Operating Through CAN
+TODO Chad help
 
 
 # Motor Control
