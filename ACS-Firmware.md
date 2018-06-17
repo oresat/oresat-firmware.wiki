@@ -23,7 +23,7 @@ To use the SPI driver, valid parameters must be given to a structure of SPIConfi
 The Pulse Width Modulation subsystem provides digital input to the BLDC and magnetorquer motor drivers and is critical for motor control. The PWM driver of ChibiOS allows the ability to adjust PWM frequency, period, and duty cycle. 
 
 ### Operation and Configuration
-To configure a PWM driver, the configuration structure PWMConfig must be populated upon activating the driver.  Each PWM configuration assigns a frequency, period, and period callback function. The configuration also provides means to produce PWM output signals via 4 channels; each capable of producing a complementary output. Configurations needed to drive the STSPIN230 and STSPIN250 differ because of the methods used to drive the actuators.
+The configuration structure PWMConfig must be populated before activating the driver.  Each PWM configuration assigns a frequency, period, and period callback function. The configuration also provides means to produce PWM output signals via 4 channels; each capable of producing a complementary output. Configurations needed to drive the STSPIN230 and STSPIN250 differ because of the methods used to drive the actuators.
 
 ## CAN
 ### Overview
