@@ -61,7 +61,10 @@ CAN is the Controller Area Network, a communication bus designed originally for 
 TODO add Make info, especially how to switch out the board file
 ## Programming a Board
 TODO, convert these to steps
-On Rev 3, you will need a DC power supply, or a LiPo battery. If it is a power supply, supply it with 4.2V and current limit it at around 1A. Provide power to the VCC and ground to the GND pins. You will then need to connect a ST-Link programmer with the modified mini (TODO? and pictures) JTAG connector to the JTAG port on the board. The other side of this plugs into a USB port on your computer. 
+On Rev 3, you will need a DC power supply, or a LiPo battery. If it is a power supply, supply it with 4.2V and current limit it at around 1A. Provide power to the VCC and ground to the GND pins. You will then need to connect a ST-Link programmer with the modified mini (TODO? and pictures) JTAG connector to the JTAG port on the board. 
+[[images/st-link debugger.PNG]]
+
+The other side of this plugs into a USB port on your computer. 
 
 
 Once these are all hooked up, you will need to navigate to the directory that contains the Makefile for the source you wish to load on the board. This will be one directory up from the source code, and will have a path that looks something like this "/oresat-firmware/src/f0/app-oresat-acs-1.0/". In this folder, use "make clean" to get rid of old build artifacts. Then use "make" to build and make sure it builds correctly. Once this builds successfully, use "make write" to write to the board.
