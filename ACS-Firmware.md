@@ -20,10 +20,10 @@ The SPI subsystem provides a value representing current position of the bldc rot
 To use the SPI driver, valid parameters must be given to a structure of SPIConfig type. The structure will be used to update values contained in SPI Control 1 and 2 registers. Masking the contents of SPI control register 1 allows us to control baud rate and adjust timing of data bits. For proper operation, the encoder datasheet specifies baud rate must be under 10 MHz while output of data must occur on the second clock transition. Therefore, the appropriate bits are set to limit baud rate while setting the Clock Phase (CPHA) bit.  Lastly, masking the contents of SPI control register 2 allows us to adjust the data transfer size. Since data transfers are 16 bits, we mask the register to set data transfer lengths of 16 bits. Upon having a valid configuration structure, a series of Chibios function calls will be made to extract 1 frame of 16 bits from the encoder when needed. To have the most up to date position value, a thread is used to periodically update current motor position. 
 ## PWM
 ### Overview
-The Pulse Width Modulation subsystem provides digital input to the STSPIN230 and STSPIN250 motor drivers and is critical for motor control. The PWM driver of ChibiOS allows the ability to adjust PWM frequency, period, and duty cycle. 
+The Pulse Width Modulation subsystem provides digital input to the BLDC and magnetorquer motor drivers and is critical for motor control. The PWM driver of ChibiOS allows the ability to adjust PWM frequency, period, and duty cycle. 
 
 ### Operation and Configuration
-To configure the PWM driver, the configuration structure PWMConfig must be populated upon activating the driver.  Each PWM configuration assigns a frequency, period, and period callback function. The configuration also provides means to produce PWM output signals via 4 channels; each capable of producing a complementary output. Configurations needed to drive the STSPIN230 and STSPIN250 differ because of the methods used to drive the actuators.
+To configure a PWM driver, the configuration structure PWMConfig must be populated upon activating the driver.  Each PWM configuration assigns a frequency, period, and period callback function. The configuration also provides means to produce PWM output signals via 4 channels; each capable of producing a complementary output. Configurations needed to drive the STSPIN230 and STSPIN250 differ because of the methods used to drive the actuators.
 
 ## CAN
 ### Overview
