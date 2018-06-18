@@ -1,6 +1,7 @@
 # Overview
 The Attitude Control System firmware is a state machine based on the ChibiOS platform. The ACS system receives commands from the CAN bus, which can cause a state change, or change the behavior and parameters depending on the current state. The state machine controls which ACS system is being actuated, to make sure they are mutually exclusive between the Reaction Wheel and Magnetorquer. Once a reaction has begun to spin, based off of the CAN messages received to get it into the proper state, an encoder provides us position feedback via SPI, that allows us to navigate through the LUT containing PWM duty cycle values that describe one period of the sin signals used to control the BLDC motors.
 
+If you are looking for the hardware information, start with the Readme located [here.](https://github.com/oresat/oresat-acs-board/)
 
 # ACS State Machine
 The ACS Mealy state machine locks the disparate functionality of the ACS into exclusive paths of execution and prevents the possibility of unwanted functions from being executed. The state transition tables are implemented using arrays to construct rules with a state being associated with an allowed next state and a pointer to a corresponding function. For example, {ST_INIT,   EV_RDY,   &state_rdy} creates a rule that allows the transition from state ST_INIT to ST_READY when the event EV_RDY is detected and calls the state_ready function to handle the transition.
@@ -148,3 +149,6 @@ Repeat is the simple act of repeating a specific step in the LUT for a certain a
 
 ## PWM Frequency
 Another way to effect the speed, is to adjust the frequency of the PWM signal itself. A higher frequency means more PWM periods occur in a second, and since the advancement through the LUT occurs at the end of a PWM period, more per second speeds up or slows down the motor. This can be changed on the fly, but only a certain range of frequencies seem stable on the Rev3 board, whereas the Dev Board set up was more robust.
+
+# TODOs and Suggestions
+TODOs are tracked through Doxygen, so visit our TODO page [here](tbd).
