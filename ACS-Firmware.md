@@ -120,6 +120,7 @@ Can-utils is a Linux toolkit that provides CAN functionality via the command lin
   1. To receive serial messages, PA2/PA3 of the microcontroller is programmed to provide USART functionality. 
   2. After creating a wire harness that connects to a computer via USB (example shown below), minicom may be installed by opening a terminal and entering: sudo apt-get install minicom.
 [[images/Serial Debug Wire Harness.png]]
+[[images/minicom headers.png]]
   3. At this point, the user must find their device providing serial data under /dev. 
   4. To start minicom, the user must enter: sudo minicom -s
   5. Once the user enters the appropriate device in the configuration settings of minicom, the output may be read. 
