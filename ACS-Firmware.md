@@ -66,7 +66,7 @@ The ACS registers two shared buffers, send and recv, with the CAN bus. The send 
 ### Operation and Configuration
 #### can-utils
 #### Overview 
-Can-utils is an application providing userspace functionality for the CAN linux subsystem. The functionalities utilized is displaying live CAN messages from and sending messages to a node.
+Can-utils is a Linux toolkit that provides CAN functionality via the command line.  The can-utils are used to connect to the OreSat CAN bus using a USB to CAN interface called a CANable. This CANable allows a user to send and receive can messages in a terminal.
 #### Operation
 1. First step is to install the application. The installation process is shown in the link below:
    * https://elinux.org/Can-utils
@@ -74,7 +74,7 @@ Can-utils is an application providing userspace functionality for the CAN linux 
 3. To ensure no current CAN processes are executing, enter: sudo killall slcand.
 4. Next, run the executable caniface.sh. Enter: ./caniface.sh
    * This executable will setup the SLCAN interface using the appropriate CAN device. (note, sudo may be needed)
-5. To read CAN messages, enter: candmp slcan0
+5. To start dumping CAN messages to the terminal, enter: candmp slcan0
 6. Upon entering the command, CAN messages should be populating the terminal in their respective format.
 7. Messages can now be sent to the device using the cansend function. 
 
