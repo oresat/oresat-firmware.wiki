@@ -67,10 +67,10 @@ The ACS registers two shared buffers, send and recv, with the CAN bus. The send 
 
 Every MCU in the ACS is associated with a CAN node ID. This ID is associated with messages on the CAN bus. In order for a node to process a CAN message, the ID of the node and the message must match. All other messages will be ignored by the node. A node ID is a hexadecimal value in the range of 0x00 - 0x7F that is added to an offset of 0x200. 
 
-In order to send and receive messages on the CAN bus two buffers are required, one for placing messages on the bus and one for receiving messages from the bus. These buffers are 8-byte byte unsigned integers. and 
+In order to send and receive messages on the CAN bus two buffers are required, one for placing messages on the bus and one for receiving messages from the bus. These buffers are 8-byte byte unsigned integers. These buffers must be associated with a node ID and registered with the bus using the canTPDOObjectInit and canRPDOObjectInit calls. An example of the usage is:  
 
-canTPDOObjectInit(CAN_PDO_1,NODE_ID,0,0,CAN_BUF_SIZE,sendbuf)
-canRPDOObjectInit(CAN_PDO_1,NODE_ID,CAN_BUF_SIZE,recvbuf)
+  *canTPDOObjectInit(CAN_PDO_1,NODE_ID,0,0,CAN_BUF_SIZE,sendbuf);  
+  *canRPDOObjectInit(CAN_PDO_1,NODE_ID,CAN_BUF_SIZE,recvbuf);  
 
 
 # Board Operating Procedure
