@@ -22,6 +22,9 @@ The ACS Mealy state machine locks the disparate functionality of the ACS into ex
 # ChibiOS
 ChibiOS is a lightweight embedded real time operating system. It was chosen for it’s compatibility with the STM32 platform as well as OreSat design heritage and experience. Additionally, ChibiOS has included drivers for each relevant subsystem we are using, such as SPI, ADC, PWM. Due to the open nature of ChibiOS, these drivers have the potential to be modified for our purposes if needed.
 
+A link to general ChibiOS documentation [ChibiOS](http://www.chibios.org/dokuwiki/doku.php?id=chibios:documentation:start)
+
+A link to the Hardware Abstraction Layer documentation, which contains all of the ChibiOS documentation for the drivers we used [ChibiOS HAL](http://chibios.sourceforge.net/docs3/hal/index.html)
 
 # Subsystems
 
