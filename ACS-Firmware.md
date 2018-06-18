@@ -31,7 +31,6 @@ A link to the Hardware Abstraction Layer documentation, which contains all of th
 
 
 ## ADC
-TODO add links to doxygen hopefully, mostly for config structures
 ### Overview
 The ADC subsystem is an analog to digital converter which is taking input from the current feedback from both the STSPIN230 and STSPIN250. A voltage is read in, caused by a varying current from motor operation across a known resistor value. Refer to “link here to hardware section” for the circuit. This voltage reading will eventually be used to determine motor health, and to inform the operation of the motors, modifying relevant variables on the fly to achieve maximum torque and smooth functioning. 
 
