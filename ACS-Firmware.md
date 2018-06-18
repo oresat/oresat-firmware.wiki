@@ -58,9 +58,11 @@ The configuration structure PWMConfig must be populated before activating the dr
 
 
 ## CAN
-TODO Chad help
 ### Overview
-CAN is the Controller Area Network, a communication bus designed originally for use in vehicles. It allows many separate devices to talk on the same bus, and has high reliability, useful for a critical system like a vehicle or satellite where a failed transmission could result in serious issues. The satellite as a whole will use the CAN bus to communicate between different systems.
+CAN is the Controller Area Network bus was originally designed for use in automobiles. It allows many separate devices called nodes to reliably communicate on the same bus using differential signaling. It is useful for a critical or noisy system like a vehicle or satellite where a failed transmission could result in serious problems. The satellite as a whole will use the CAN bus to communicate between different systems.
+
+The ACS registers two shared buffers, send and recv, with the CAN bus. The send buffer is periodically dumped onto the bus and is useful for monitoring state and health of the ACS. The recv buffer is used to receive commands from the flight computer. The ACS blocks on the recv buffer until it detects a write from the CAN bus. Once this event is detected it is handled by the ACS state machine and then blocks again until a new event is detected.
+
 ### Operation and Configuration
 #### can-utils
 #### Overview 
