@@ -96,7 +96,9 @@ The other side of this plugs into a USB port on your computer.
 
 4. Now, feel free to disconnect the JTAG connector from the board. Be careful not to disconnect the power or jiggle it around too much.
 ## Operating Through CAN
-TODO Chad help
+### State Changes  
+
+### Calling Functions  
 
 
 # Motor Control
