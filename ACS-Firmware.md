@@ -74,9 +74,13 @@ Can-utils is a Linux toolkit that provides CAN functionality via the command lin
 3. To ensure no current CAN processes are executing, enter: sudo killall slcand.
 4. Next, run the executable caniface.sh. Enter: ./caniface.sh
    * This executable will setup the SLCAN interface using the appropriate CAN device. (note, sudo may be needed)
-5. To start dumping CAN messages to the terminal, enter: candmp slcan0
-6. Upon entering the command, CAN messages should be populating the terminal in their respective format.
-7. Messages can now be sent to the device using the cansend function. 
+5. Messages can now be sent and received.
+6. To start dumping CAN messages to the terminal, enter: candump slcan0
+7. Upon entering the command, CAN messages should be populating the terminal in their respective format.
+8. To start sending CAN messages the cansend command is used.
+   * Format cansend <interface> <node id>#<8 byte unsigned integer>
+   * For example: cansend slcan0 23F#0000000000000000
+
 
 # Board Operating Procedure
 ## Build Environment
