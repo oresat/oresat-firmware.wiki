@@ -121,7 +121,7 @@ Can-utils is a Linux toolkit that provides CAN functionality via the command lin
   2. After creating a wire harness that connects to a computer via USB (example shown below), minicom may be installed by opening a terminal and entering: sudo apt-get install minicom.
 [[images/Serial Debug Wire Harness.png]] <br/>
 When connecting the harness, confirm that the header connecting the black wire is plugged to ground. <br/>
-**NOTE: If the user is to use serial debugging while having a lipo or power supply power the board, please ensure that VCC is not making contact when connecting the headers are connected to avoid destroying either the power supply, or the connecting computers USB port.**
+**NOTE: If the user is to use serial debugging while having a lipo or power supply power the board, please ensure that VCC is not making contact when connecting the headers are connected to avoid destroying either the power supply, or the connecting computers USB port.** <br/>
 [[images/minicom-headers.png]]
   3. At this point, the user must find their device providing serial data under /dev. 
   4. To start minicom, the user must enter: sudo minicom -s
