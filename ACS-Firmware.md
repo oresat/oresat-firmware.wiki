@@ -61,9 +61,26 @@ The configuration structure PWMConfig must be populated before activating the dr
 ### Overview
 CAN is the Controller Area Network bus was originally designed for use in automobiles. It allows many separate devices called nodes to reliably communicate on the same bus using differential signaling. It is useful for a critical or noisy system like a vehicle or satellite where a failed transmission could result in serious problems. The satellite as a whole will use the CAN bus to communicate between different systems.
 
-The ACS registers two shared buffers, send and recv, with the CAN bus. The send buffer is periodically dumped onto the bus and is useful for monitoring state and health of the ACS. The recv buffer is used to receive commands from the flight computer. The ACS blocks on the recv buffer until it detects a write from the CAN bus. Once this event is detected it is handled by the ACS state machine and then blocks again until a new event is detected.
+The ACS registers two shared buffers, send and recv, with the CAN bus. The send buffer is periodically dumped onto the bus and is useful for monitoring state and health of the ACS. The recv buffer is used to receive commands from the flight computer. The ACS blocks on the recv buffer until it detects a write from the CAN bus. Once this event is detected it is handled by the ACS state machine and then blocks again until a new event on the bus is detected.
 
 ### Operation and Configuration
+
+Every MCU in the ACS is associated with a CAN node ID. This ID is associated with messages on the CAN bus. In order for a node to process a CAN message, the ID of the node and the message must match. All other messages will be ignored by the node. A node ID is a hexadecimal value in the range of 0x00 - 0x7F that is added to an offset of 0x200. 
+
+# Board Operating Procedure
+## Build Environment
+TODO add Make info, especially how to switch out the board file
+## Programming a Board
+1. On Rev 3, you will need a DC power supply, or a LiPo battery. If it is a power supply, supply it with 4.2V and current limit it at around 1A. Provide power to the VCC and ground to the GND pins. 
+
+2. You will then need to connect a ST-Link programmer with the modified mini (TODO? and pictures) JTAG connector to the JTAG port on the board. 
+[[images/st-link-debugger.png]]
+The other side of this plugs into a USB port on your computer. 
+
+3. Once these are all hooked up, you will need to navigate to the directory that contains the Makefile for the source you wish to load on the board. This will be one directory up from the source code, and will have a path that looks something like this "/oresat-firmware/src/f0/app-oresat-acs-1.0/". In this folder, use "make clean" to get rid of old build artifacts. Then use "make" to build and make sure it builds correctly. Once this builds successfully, use "make write" to write to the board.
+
+4. Now, feel free to disconnect the JTAG connector from the board. Be careful not to disconnect the power or jiggle it around too much.
+## Operating Through CAN
 #### can-utils
 #### Overview 
 Can-utils is a Linux toolkit that provides CAN functionality via the command line.  The can-utils are used to connect to the OreSat CAN bus using a USB to CAN interface called a CANable. This CANable allows a user to send and receive can messages in a terminal.
@@ -80,26 +97,6 @@ Can-utils is a Linux toolkit that provides CAN functionality via the command lin
 8. To start sending CAN messages the cansend command is used.
    * Format cansend [interface] [node id]#[8 byte unsigned integer]
    * For example: cansend slcan0 23F#0000000000000000
-
-
-# Board Operating Procedure
-## Build Environment
-TODO add Make info, especially how to switch out the board file
-## Programming a Board
-1. On Rev 3, you will need a DC power supply, or a LiPo battery. If it is a power supply, supply it with 4.2V and current limit it at around 1A. Provide power to the VCC and ground to the GND pins. 
-
-2. You will then need to connect a ST-Link programmer with the modified mini (TODO? and pictures) JTAG connector to the JTAG port on the board. 
-[[images/st-link-debugger.png]]
-The other side of this plugs into a USB port on your computer. 
-
-3. Once these are all hooked up, you will need to navigate to the directory that contains the Makefile for the source you wish to load on the board. This will be one directory up from the source code, and will have a path that looks something like this "/oresat-firmware/src/f0/app-oresat-acs-1.0/". In this folder, use "make clean" to get rid of old build artifacts. Then use "make" to build and make sure it builds correctly. Once this builds successfully, use "make write" to write to the board.
-
-4. Now, feel free to disconnect the JTAG connector from the board. Be careful not to disconnect the power or jiggle it around too much.
-## Operating Through CAN
-### State Changes  
-
-### Calling Functions  
-
 
 # Motor Control
 Motor control is currently achieved through changing three discrete parameters. The main limitations we faced on the F0 were a lack of memory, low processing power, and a lack of a floating point unit. Because of this, we cannot calculate our own values to construct the sin wave outputs using the PWM sub system, and instead have to rely on a LUT containing the values to feed the PWM sub system.
