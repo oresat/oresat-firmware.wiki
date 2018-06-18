@@ -26,7 +26,7 @@
    * [Build Environment](https://github.com/oresat/oresat-firmware/wiki/ACS-Firmware#build-environment)<br/>
    * [Programming a Board](https://github.com/oresat/oresat-firmware/wiki/ACS-Firmware#programming-a-board)<br/>
    * [Operating Through CAN](https://github.com/oresat/oresat-firmware/wiki/ACS-Firmware#operating-through-can)<br/>
-   * [Serial Debugger] (https://github.com/oresat/oresat-firmware/wiki/ACS-Firmware#serial-debugger)<br/>
+   * [Serial Debugger](https://github.com/oresat/oresat-firmware/wiki/ACS-Firmware#serial-debugger)<br/>
 * [Motor Control](https://github.com/oresat/oresat-firmware/wiki/ACS-Firmware#motor-control)<br/>
    * [Stretch](https://github.com/oresat/oresat-firmware/wiki/ACS-Firmware#stretch)<br/>
    * [Repeat](https://github.com/oresat/oresat-firmware/wiki/ACS-Firmware#repeat)<br/>
