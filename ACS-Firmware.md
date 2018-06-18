@@ -76,7 +76,8 @@ In order to send and receive messages on the CAN bus two buffers are required, o
 # Board Operating Procedure
 ## Build Environment
 TODO add Make info, especially how to switch out the board file
-TO get your build set up going, here are the tools you need to install. This assumes the only thing you have done is clone the oresat-firmware repo for the first time.
+
+To get your build set up going, here are the tools you need to install. This assumes the only thing you have done is clone the oresat-firmware repo for the first time.
 1. sudo apt install make                (this allows you to compile the code)
 2. git submodule update --init          (this adds the ChibiOS submodule)
 3. sudo apt install gcc-arm-none-eabi   (build dependency)
