@@ -105,6 +105,15 @@ Can-utils is a Linux toolkit that provides CAN functionality via the command lin
    * For example: cansend slcan0 23F#0000000000000000
 
 ## Minicom
+* Overview
+  * Minicom provides the ability to read messages sent from the microcontrollers serial output. To read the output, the application must be configured to read from the intended device. Minicom has been useful for debugging and testing.
+* Operation
+  1. To receive serial messages, PA2/PA3 of the microcontroller is programmed to provide USART functionality. 
+  2. After creating a wire harness that connects to a computer via USB, minicom may be installed by opening a terminal and entering: sudo apt-get install minicom.
+  3. At this point, the user must find their device providing serial data under /dev. 
+  4. To start minicom, the user must enter: sudo minicom -s
+  5. Once the user enters the appropriate device in the configuration settings of minicom, the output may be read. 
+  6. One note for using minicom to read serial output, the ChibiOS function chprintf(), which uses standard printf style formatting, will slow operation down. Each call to this takes approximately 150ms, so it can’t be used for very fast or time accurate debugging. It also shouldn’t be used in interrupt contexts, or in time critical code. 
 
 # Motor Control
 Motor control is currently achieved through changing three discrete parameters. The main limitations we faced on the F0 were a lack of memory, low processing power, and a lack of a floating point unit. Because of this, we cannot calculate our own values to construct the sin wave outputs using the PWM sub system, and instead have to rely on a LUT containing the values to feed the PWM sub system.
