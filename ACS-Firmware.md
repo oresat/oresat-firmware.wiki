@@ -87,10 +87,10 @@ The other side of this plugs into a USB port on your computer.
 
 4. Now, feel free to disconnect the JTAG connector from the board. Be careful not to disconnect the power or jiggle it around too much.
 ## Operating Through CAN
-#### can-utils
-#### Overview 
+### can-utils
+### Overview 
 Can-utils is a Linux toolkit that provides CAN functionality via the command line.  The can-utils are used to connect to the OreSat CAN bus using a USB to CAN interface called a CANable. This CANable allows a user to send and receive can messages in a terminal.
-#### Operation
+### Operation
 1. First step is to install the application. The installation process is shown in the link below:
    * https://elinux.org/Can-utils
 2. Power and connect a CANable to a computer via USB.
