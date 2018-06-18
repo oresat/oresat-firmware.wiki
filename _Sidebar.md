@@ -32,6 +32,7 @@
    * [Repeat](https://github.com/oresat/oresat-firmware/wiki/ACS-Firmware#repeat)<br/>
    * [PWM Frequency](https://github.com/oresat/oresat-firmware/wiki/ACS-Firmware#pwm-frequency)<br/>
 
+* [TODOs and Suggestions](tbd)
 
 * [Hardware Repo](https://github.com/oresat/oresat-acs-board/)<br/>
 </p></details>
