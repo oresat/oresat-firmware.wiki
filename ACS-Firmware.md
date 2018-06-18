@@ -104,7 +104,7 @@ Can-utils is a Linux toolkit that provides CAN functionality via the command lin
    * Format cansend [interface] [node id]#[8 byte unsigned integer]
    * For example: cansend slcan0 23F#0000000000000000
 
-## Serial Debugger
+## Minicom
 
 # Motor Control
 Motor control is currently achieved through changing three discrete parameters. The main limitations we faced on the F0 were a lack of memory, low processing power, and a lack of a floating point unit. Because of this, we cannot calculate our own values to construct the sin wave outputs using the PWM sub system, and instead have to rely on a LUT containing the values to feed the PWM sub system.
