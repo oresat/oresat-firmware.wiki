@@ -61,25 +61,16 @@ The configuration structure PWMConfig must be populated before activating the dr
 ### Overview
 CAN is the Controller Area Network bus was originally designed for use in automobiles. It allows many separate devices called nodes to reliably communicate on the same bus using differential signaling. It is useful for a critical or noisy system like a vehicle or satellite where a failed transmission could result in serious problems. The satellite as a whole will use the CAN bus to communicate between different systems.
 
-The ACS registers two shared buffers, send and recv, with the CAN bus. The send buffer is periodically dumped onto the bus and is useful for monitoring state and health of the ACS. The recv buffer is used to receive commands from the flight computer. The ACS blocks on the recv buffer until it detects a write from the CAN bus. Once this event is detected it is handled by the ACS state machine and then blocks again until a new event is detected.
+The ACS registers two shared buffers, send and recv, with the CAN bus. The send buffer is periodically dumped onto the bus and is useful for monitoring state and health of the ACS. The recv buffer is used to receive commands from the flight computer. The ACS blocks on the recv buffer until it detects a write from the CAN bus. Once this event is detected it is handled by the ACS state machine and then blocks again until a new event on the bus is detected.
 
 ### Operation and Configuration
-#### can-utils
-#### Overview 
-Can-utils is a Linux toolkit that provides CAN functionality via the command line.  The can-utils are used to connect to the OreSat CAN bus using a USB to CAN interface called a CANable. This CANable allows a user to send and receive can messages in a terminal.
-#### Operation
-1. First step is to install the application. The installation process is shown in the link below:
-   * https://elinux.org/Can-utils
-2. Power and connect a CANable to a computer via USB.
-3. To ensure no current CAN processes are executing, enter: sudo killall slcand.
-4. Next, run the executable caniface.sh. Enter: ./caniface.sh
-   * This executable will setup the SLCAN interface using the appropriate CAN device. (note, sudo may be needed)
-5. Messages can now be sent and received.
-6. To start dumping CAN messages to the terminal, enter: candump slcan0
-7. Upon entering the command, CAN messages should be populating the terminal in their respective format.
-8. To start sending CAN messages the cansend command is used.
-   * Format cansend [interface] [node id]#[8 byte unsigned integer]
-   * For example: cansend slcan0 23F#0000000000000000
+
+Every MCU in the ACS is associated with a CAN node ID. This ID is associated with messages on the CAN bus. In order for a node to process a CAN message, the ID of the node and the message must match. All other messages will be ignored by the node. A node ID is a hexadecimal value in the range of 0x00 - 0x7F that is added to an offset of 0x200. 
+
+In order to send and receive messages on the CAN bus two buffers are required, one for placing messages on the bus and one for receiving messages from the bus. These buffers are 8-byte byte unsigned integers. and 
+
+canTPDOObjectInit(CAN_PDO_1,NODE_ID,0,0,CAN_BUF_SIZE,sendbuf)
+canRPDOObjectInit(CAN_PDO_1,NODE_ID,CAN_BUF_SIZE,recvbuf)
 
 
 # Board Operating Procedure
@@ -96,10 +87,34 @@ The other side of this plugs into a USB port on your computer.
 
 4. Now, feel free to disconnect the JTAG connector from the board. Be careful not to disconnect the power or jiggle it around too much.
 ## Operating Through CAN
-### State Changes  
+### can-utils
+### Overview 
+Can-utils is a Linux toolkit that provides CAN functionality via the command line.  The can-utils are used to connect to the OreSat CAN bus using a USB to CAN interface called a CANable. This CANable allows a user to send and receive can messages in a terminal.
+### Operation
+1. First step is to install the application. The installation process is shown in the link below:
+   * https://elinux.org/Can-utils
+2. Power and connect a CANable to a computer via USB.
+3. To ensure no current CAN processes are executing, enter: sudo killall slcand.
+4. Next, run the executable caniface.sh. Enter: ./caniface.sh
+   * This executable will setup the SLCAN interface using the appropriate CAN device. (note, sudo may be needed)
+5. Messages can now be sent and received.
+6. To start dumping CAN messages to the terminal, enter: candump slcan0
+7. Upon entering the command, CAN messages should be populating the terminal in their respective format.
+8. To start sending CAN messages the cansend command is used.
+   * Format cansend [interface] [node id]#[8 byte unsigned integer]
+   * For example: cansend slcan0 23F#0000000000000000
 
-### Calling Functions  
-
+## Minicom
+* Overview
+  * Minicom provides the ability to read messages sent from the microcontrollers serial output. To read the output, the application must be configured to read from the intended device. Minicom has been useful for debugging and testing.
+* Operation
+  1. To receive serial messages, PA2/PA3 of the microcontroller is programmed to provide USART functionality. 
+  2. After creating a wire harness that connects to a computer via USB (example shown below), minicom may be installed by opening a terminal and entering: sudo apt-get install minicom.
+[[images/Serial Debug Wire Harness.PNG]]
+  3. At this point, the user must find their device providing serial data under /dev. 
+  4. To start minicom, the user must enter: sudo minicom -s
+  5. Once the user enters the appropriate device in the configuration settings of minicom, the output may be read. 
+  6. One note for using minicom to read serial output, the ChibiOS function chprintf(), which uses standard printf style formatting, will slow operation down. Each call to this takes approximately 150ms, so it can’t be used for very fast or time accurate debugging. It also shouldn’t be used in interrupt contexts, or in time critical code. 
 
 # Motor Control
 Motor control is currently achieved through changing three discrete parameters. The main limitations we faced on the F0 were a lack of memory, low processing power, and a lack of a floating point unit. Because of this, we cannot calculate our own values to construct the sin wave outputs using the PWM sub system, and instead have to rely on a LUT containing the values to feed the PWM sub system.
