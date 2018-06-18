@@ -78,7 +78,7 @@ Can-utils is a Linux toolkit that provides CAN functionality via the command lin
 6. To start dumping CAN messages to the terminal, enter: candump slcan0
 7. Upon entering the command, CAN messages should be populating the terminal in their respective format.
 8. To start sending CAN messages the cansend command is used.
-   * Format cansend <interface> <node id>#<8 byte unsigned integer>
+   * Format cansend [interface] [node id]#[8 byte unsigned integer]
    * For example: cansend slcan0 23F#0000000000000000
 
 
