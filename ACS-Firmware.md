@@ -70,7 +70,7 @@ Every MCU in the ACS is associated with a CAN node ID. This ID is associated wit
 In order to send and receive messages on the CAN bus two buffers are required, one for placing messages on the bus and one for receiving messages from the bus. These buffers are 8-byte byte unsigned integers. These buffers must be associated with a node ID and registered with the bus using the canTPDOObjectInit and canRPDOObjectInit calls. An example of the usage is:  
 
    * canTPDOObjectInit(CAN_PDO_1,NODE_ID,0,0,CAN_BUF_SIZE,sendbuf);  // transmit buffer
-   * canRPDOObjectInit(CAN_PDO_1,NODE_ID,CAN_BUF_SIZE,recvbuf);      // send buffer
+   * canRPDOObjectInit(CAN_PDO_1,NODE_ID,CAN_BUF_SIZE,recvbuf);      // receive buffer
 
 
 # Board Operating Procedure
