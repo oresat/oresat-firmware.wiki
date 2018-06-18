@@ -2,7 +2,7 @@
 
 
 <details>
-<summary><a href="https://github.com/oresat/oresat-firmware/wiki/ACS-Firmware">ACS System</a></summary><p>
+<summary><a href="https://github.com/oresat/oresat-firmware/wiki/ACS-Firmware">ACS</a></summary><p>
 
 * [Overview](https://github.com/oresat/oresat-firmware/wiki/ACS-Firmware#overview)<br/>
 * [State Machine](https://github.com/oresat/oresat-firmware/wiki/ACS-Firmware#state-machine)<br/>
