@@ -151,4 +151,4 @@ Repeat is the simple act of repeating a specific step in the LUT for a certain a
 Another way to effect the speed, is to adjust the frequency of the PWM signal itself. A higher frequency means more PWM periods occur in a second, and since the advancement through the LUT occurs at the end of a PWM period, more per second speeds up or slows down the motor. This can be changed on the fly, but only a certain range of frequencies seem stable on the Rev3 board, whereas the Dev Board set up was more robust.
 
 # TODOs and Suggestions
-TODOs are tracked through Doxygen, so visit our TODO page [here](tbd).
+TODOs are tracked through Doxygen, so visit our TODO page [here](http://oresat.org/ACS-Capstone-2018/firmware-doc/todo.html).
