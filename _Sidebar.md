@@ -2,7 +2,7 @@
 
 
 <details>
-<summary><a href="https://github.com/oresat/oresat-firmware/wiki/ACS-Firmware">ACS Firmware</a></summary><p>
+<summary><a href="https://github.com/oresat/oresat-firmware/wiki/ACS-Firmware">ACS System</a></summary><p>
 
 * [Overview](https://github.com/oresat/oresat-firmware/wiki/ACS-Firmware#overview)<br/>
 * [State Machine](https://github.com/oresat/oresat-firmware/wiki/ACS-Firmware#state-machine)<br/>
@@ -32,6 +32,8 @@
    * [Repeat](https://github.com/oresat/oresat-firmware/wiki/ACS-Firmware#repeat)<br/>
    * [PWM Frequency](https://github.com/oresat/oresat-firmware/wiki/ACS-Firmware#pwm-frequency)<br/>
 
+
+* [Hardware Repo](https://github.com/oresat/oresat-acs-board/)<br/>
 </p></details>
 
 
