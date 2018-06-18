@@ -81,7 +81,9 @@ In order to send and receive messages on the CAN bus two buffers are required, o
 
 # Board Operating Procedure
 ## Build Environment
-TODO add Make info, especially how to switch out the board file
+
+### Board files
+All board files are located in the oresat-firmware/boards file. When switching between board files open the project Makefile and locate the line where BOARD = NAME_OF_BOARDFILE and change NAME_OF_BOARDFILE to the desired board file in oresat-firmware/boards. For example BOARD = ORESAT_ACS_V3.
 
 To get your build set up going, here are the tools you need to install. This assumes the only thing you have done is clone the oresat-firmware repo for the first time.
 1. sudo apt install make                (this allows you to compile the code)
