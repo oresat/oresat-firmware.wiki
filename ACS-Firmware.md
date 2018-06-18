@@ -2,9 +2,9 @@
 The Attitude Control System firmware is a state machine based on the ChibiOS platform. The ACS system receives commands from the CAN bus, which can cause a state change, or change the behavior and parameters depending on the current state. The state machine controls which ACS system is being actuated, to make sure they are mutually exclusive between the Reaction Wheel and Magnetorquer. Once a reaction has begun to spin, based off of the CAN messages received to get it into the proper state, an encoder provides us position feedback via SPI, that allows us to navigate through the LUT containing PWM duty cycle values that describe one period of the sin signals used to control the BLDC motors.
 
 
-# State Machine
-TODO Chad help
-A state machine was chosen for the ACS system to facilitate a natural and built in form of safety and error checking. When in a given state, only the proper commands will actually be registered. For instance, if we are currently in the Reaction Wheel state, and we receive a command of of CAN that is designated as a Magnetorquer command, it will not adversely effect anything. 
+# ACS State Machine
+The ACS Mealy state machine locks the disparate functionality of the ACS into exclusive paths of execution and prevents the possibility of unwanted functions from being executed. The state transition tables are implemented using arrays to construct rules with a state being associated with an allowed next state and a pointer to a corresponding function. For example, {ST_INIT,   EV_RDY,   &state_rdy} creates a rule that allows the transition from state ST_INIT to ST_READY when the event EV_RDY is detected and calls the state_ready function to handle the transition.
+
 ## State Machine Diagram
 [[images/ACS Firmware State Machine.png]]
 
